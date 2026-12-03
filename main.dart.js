@@ -87949,15 +87949,17 @@ $.aB0()
 $.o9().BD(r,new A.ak7(s),!0)
 return A.j1(A.aOx(null,B.yH,r),s.f,s.e)}}
 A.ak7.prototype={
-$1(a){var s,r=v.G.document.createElement("img"),q=this.a
-r.src=q.c
-r.style.width="100%"
-r.style.height="100%"
-s=r.style
-q=q.d===B.BL?"contain":"cover"
-s.objectFit=q
-r.style.pointerEvents="none"
-return r},
+$1(a){var s,r,q=v.G.document.createElement("img")
+q.referrerPolicy="no-referrer"
+s=this.a
+q.src=s.c
+q.style.width="100%"
+q.style.height="100%"
+r=q.style
+s=s.d===B.BL?"contain":"cover"
+r.objectFit=s
+q.style.pointerEvents="none"
+return q},
 $S:196}
 A.tn.prototype={
 r7(){this.Md()
