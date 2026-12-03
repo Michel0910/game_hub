@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
-
 class MinimumSystemRequirements {
   final String os;
   final String processor;
@@ -61,17 +59,10 @@ class GameDetailModel {
     this.screenshots = const [],
   });
 
-  static String _proxyImage(String url) {
-    if (kIsWeb && url.startsWith('http')) {
-      return 'https://wsrv.nl/?url=${Uri.encodeComponent(url)}';
-    }
-    return url;
-  }
-
   factory GameDetailModel.fromJson(Map<String, dynamic> json) {
     final rawScreenshots = json['screenshots'] as List<dynamic>? ?? [];
     final parsedScreenshots = rawScreenshots
-        .map((item) => _proxyImage((item['image'] ?? '').toString()))
+        .map((item) => (item['image'] ?? '').toString())
         .where((url) => url.isNotEmpty)
         .toList();
 
@@ -80,7 +71,7 @@ class GameDetailModel {
     return GameDetailModel(
       id: json['id'] ?? 0,
       title: json['title'] ?? 'Sem título',
-      thumbnail: _proxyImage((json['thumbnail'] ?? '').toString()),
+      thumbnail: (json['thumbnail'] ?? '').toString(),
       status: json['status'] ?? 'Live',
       shortDescription: json['short_description'] ?? '',
       description: json['description'] ?? '',

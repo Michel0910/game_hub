@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../components/web_network_image.dart';
 import '../controllers/game_controller.dart';
 import '../models/game_detail_model.dart';
 
@@ -108,7 +109,7 @@ class GameDetailPage extends StatelessWidget {
                 return const Center(child: Text('Detalhes não disponíveis.'));
               }
 
-              final List<dynamic> screenshotsList = [];
+              final List<String> screenshotsList = detail.screenshots;
 
               return Center(
                 child: ConstrainedBox(
@@ -122,11 +123,11 @@ class GameDetailPage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(14),
                           child: AspectRatio(
                             aspectRatio: 16 / 9,
-                            child: Image.network(
-                              detail.thumbnail,
+                            child: WebNetworkImage(
+                              imageUrl: detail.thumbnail,
                               width: double.infinity,
+                              height: double.infinity,
                               fit: BoxFit.cover,
-                              filterQuality: FilterQuality.high,
                             ),
                           ),
                         ),
@@ -260,18 +261,17 @@ class GameDetailPage extends StatelessWidget {
                             child: ListView.separated(
                               scrollDirection: Axis.horizontal,
                               itemCount: screenshotsList.length,
-                              separatorBuilder: (_, __) => const SizedBox(width: 12),
+                              separatorBuilder: (_, _) => const SizedBox(width: 12),
                               itemBuilder: (context, index) {
-                                final item = screenshotsList[index];
-                                final String imgUrl = item is String ? item : (item.image ?? '');
+                                final imgUrl = screenshotsList[index];
                                 if (imgUrl.isEmpty) return const SizedBox.shrink();
                                 return ClipRRect(
                                   borderRadius: BorderRadius.circular(10),
-                                  child: Image.network(
-                                    imgUrl,
+                                  child: WebNetworkImage(
+                                    imageUrl: imgUrl,
                                     width: 300,
+                                    height: 180,
                                     fit: BoxFit.cover,
-                                    filterQuality: FilterQuality.high,
                                   ),
                                 );
                               },

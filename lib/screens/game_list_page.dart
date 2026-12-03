@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../controllers/game_controller.dart';
 import '../components/game_card.dart';
+import '../components/web_network_image.dart';
 import '../models/game_model.dart';
 import 'game_detail_page.dart';
 import 'favorite_page.dart';
@@ -278,11 +279,11 @@ class _GameListPageState extends State<GameListPage> {
         children: [
           AspectRatio(
             aspectRatio: 16 / 9,
-            child: Image.network(
-              currentFeatured.thumbnail,
+            child: WebNetworkImage(
+              imageUrl: currentFeatured.thumbnail,
               fit: BoxFit.cover,
-              filterQuality: FilterQuality.high,
               width: double.infinity,
+              height: double.infinity,
             ),
           ),
           Positioned.fill(
@@ -395,12 +396,11 @@ class _GameListPageState extends State<GameListPage> {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(6),
-                            child: Image.network(
-                              item.thumbnail,
+                            child: WebNetworkImage(
+                              imageUrl: item.thumbnail,
                               width: 56,
                               height: 36,
                               fit: BoxFit.cover,
-                              filterQuality: FilterQuality.high,
                             ),
                           ),
                           const SizedBox(width: 10),

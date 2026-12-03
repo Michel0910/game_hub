@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
-
 class GameModel {
   final int id;
   final String title;
@@ -20,15 +18,10 @@ class GameModel {
   });
 
   factory GameModel.fromJson(Map<String, dynamic> json) {
-    final rawThumb = (json['thumbnail'] ?? '').toString();
-    final formattedThumb = (kIsWeb && rawThumb.startsWith('http'))
-        ? 'https://wsrv.nl/?url=${Uri.encodeComponent(rawThumb)}'
-        : rawThumb;
-
     return GameModel(
       id: json['id'] ?? 0,
       title: json['title'] ?? 'Sem título',
-      thumbnail: formattedThumb,
+      thumbnail: (json['thumbnail'] ?? '').toString(),
       shortDescription: json['short_description'] ?? '',
       genre: json['genre'] ?? '',
       platform: json['platform'] ?? '',

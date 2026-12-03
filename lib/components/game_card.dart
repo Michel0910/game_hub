@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/game_model.dart';
+import 'web_network_image.dart';
 
 class GameCard extends StatelessWidget {
   final GameModel game;
@@ -28,26 +29,11 @@ class GameCard extends StatelessWidget {
           children: [
             AspectRatio(
               aspectRatio: 16 / 9,
-              child: Image.network(
-                game.thumbnail,
+              child: WebNetworkImage(
+                imageUrl: game.thumbnail,
                 fit: BoxFit.cover,
-                filterQuality: FilterQuality.high,
                 width: double.infinity,
-                loadingBuilder: (context, child, loadingProgress) {
-                  if (loadingProgress == null) return child;
-                  return Container(
-                    color: Colors.grey.shade900,
-                    child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
-                  );
-                },
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    color: Colors.grey.shade800,
-                    child: const Center(
-                      child: Icon(Icons.broken_image, size: 36, color: Colors.white54),
-                    ),
-                  );
-                },
+                height: double.infinity,
               ),
             ),
             Expanded(
@@ -87,7 +73,7 @@ class GameCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        if (trailingAction != null) trailingAction!,
+                        ?trailingAction,
                       ],
                     ),
                     Wrap(
