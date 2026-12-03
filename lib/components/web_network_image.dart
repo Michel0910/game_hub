@@ -25,7 +25,7 @@ class WebNetworkImage extends StatelessWidget {
         fit: fit,
         width: width,
         height: height,
-        errorBuilder: (_, __, ___) => const Center(
+        errorBuilder: (_, _, _) => const Center(
           child: Icon(Icons.broken_image, color: Colors.white54, size: 32),
         ),
       );
@@ -33,14 +33,14 @@ class WebNetworkImage extends StatelessWidget {
 
     final viewType = 'img-${imageUrl.hashCode}-${fit.name}';
 
-    // Regista uma tag <img> nativa do navegador (ignora bloqueio CORS do CanvasKit)
     ui_web.platformViewRegistry.registerViewFactory(viewType, (int viewId) {
       final img = web.document.createElement('img') as web.HTMLImageElement;
+      img.referrerPolicy = 'no-referrer';
       img.src = imageUrl;
       img.style.width = '100%';
       img.style.height = '100%';
       img.style.objectFit = fit == BoxFit.contain ? 'contain' : 'cover';
-      img.style.pointerEvents = 'none'; // Permite clicar no card normalmente
+      img.style.pointerEvents = 'none';
       return img;
     });
 
